@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ur"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Tasbih Counter — Sukoon-e-Deen</title><meta name="description" content="Muft digital tasbih counter: 33, 99 ya 100 count, mobile par asaan zikr ke liye.">
+<link rel="canonical" href="https://sukoon-e-deen.vercel.app/tasbih/">
+<meta property="og:title" content="Digital Tasbih Counter — Sukoon-e-Deen"><meta property="og:description" content="Muft digital tasbih counter: 33, 99 ya 100 count, mobile par asaan zikr ke liye.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://sukoon-e-deen.vercel.app/tasbih/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head><body>
+<header><div class="nav">
+<a class="brand" href="../index.html">🌙 Sukoon<span>-e-Deen</span></a>
+<nav>
+<a href="../index.html">Home</a><a href="../archive/index.html">Roz ki Posts</a>
+<a href="../duas/index.html">Duayein</a><a href="../tasbih/index.html">Tasbih</a>
+<a href="../about/index.html">About</a><a href="../contact/index.html">Contact</a>
+<a href="https://www.instagram.com/deen.diary.pk/" target="_blank" rel="noopener">Instagram</a>
+</nav></div></header>
+<main><p class="crumb"><a href="../index.html">Home</a> › Tasbih</p>
+<h1 style="text-align:center">Digital Tasbih Counter</h1>
+<div class="card tasbih">
+<label>Zikr chunein</label>
+<select id="zikr" style="max-width:320px;margin:6px auto 14px">
+<option>SubhanAllah</option><option>Alhamdulillah</option><option>Allahu Akbar</option>
+<option>La ilaha illallah</option><option>Astaghfirullah</option></select>
+<div><button class="chip on" data-target="33">33</button>
+<button class="chip" data-target="99">99</button>
+<button class="chip" data-target="100">100</button></div>
+<div class="count" id="count">0</div>
+<p id="of">/ 33</p>
+<div class="bar"><i id="bar"></i></div>
+<button class="bigbtn" id="plus">+1<br><small id="zikrName">SubhanAllah</small></button>
+<p><button class="btn gold" id="reset">Reset</button>
+<label style="margin-left:14px"><input type="checkbox" id="sound" style="width:auto"> Sound</label></p>
+<p class="exp" id="done"></p></div>
+<script>
+var count=0,target=33;
+var cEl=document.getElementById('count'),bEl=document.getElementById('bar'),ofEl=document.getElementById('of'),doneEl=document.getElementById('done');
+function render(){cEl.textContent=count;ofEl.textContent='/ '+target;bEl.style.width=Math.min(100,count/target*100)+'%';
+doneEl.textContent=count>=target?'MashaAllah, target poora ho gaya. Allah qubool farmaye.':'';}
+document.querySelectorAll('[data-target]').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('[data-target]').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+target=parseInt(b.dataset.target);count=0;render();});});
+document.getElementById('zikr').addEventListener('change',function(e){document.getElementById('zikrName').textContent=e.target.value;count=0;render();});
+document.getElementById('plus').addEventListener('click',function(){count++;render();
+if(navigator.vibrate)navigator.vibrate(15);
+if(document.getElementById('sound').checked){try{var ctx=new(window.AudioContext||window.webkitAudioContext)();
+var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=count>=target?880:520;o.connect(g);g.connect(ctx.destination);
+g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.2);}catch(e){}}});
+document.getElementById('reset').addEventListener('click',function(){count=0;render();});
+render();
+</script><section class="promo"><h2>Promotion ke Liye Rabta Karein</h2>
+<p>Apne Islamic business, brand ya service ki promotion karwana chahte hain?</p>
+<a class="btn gold" href="https://www.instagram.com/deen.diary.pk/" target="_blank" rel="noopener">Instagram par Message Karein</a>
+&nbsp;<a class="btn gold" href="../contact/index.html">Contact Page</a></section></main>
+<footer>
+<div><a href="../index.html">Home</a><a href="../archive/index.html">Archive</a><a href="../duas/index.html">Duayein</a><a href="../tasbih/index.html">Tasbih</a><a href="../privacy-policy/index.html">Privacy Policy</a></div>
+<p>Sukoon-e-Deen — Roz ek Ayat, ek Hadith aur ek Dua. Dil ke sukoon ke liye.<br>
+<a href="https://www.instagram.com/deen.diary.pk/" target="_blank" rel="noopener">@deen.diary.pk</a></p>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body></html>
